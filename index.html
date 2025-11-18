@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>40 Screen Video Wall</title>
+<style>
+    body { font-family: Arial; text-align: center; background:#111; color:white; }
+    #grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr); /* 8 columns x 5 rows = 40 */
+        gap: 5px;
+        margin-top: 20px;
+    }
+    iframe {
+        width: 100%;
+        height: 120px;
+        border: 2px solid #333;
+    }
+    input {
+        width: 60%;
+        padding: 10px;
+        font-size: 18px;
+        border-radius: 6px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        margin-left: 10px;
+        cursor: pointer;
+        border-radius: 6px;
+    }
+</style>
+</head>
+
+<body>
+<h2>40 Video Wall</h2>
+<p>Paste URL below (YouTube embed / direct video URL):</p>
+
+<input type="text" id="videoURL" placeholder="Enter video embed URL here...">
+<button onclick="loadVideos()">Load</button>
+
+<div id="grid"></div>
+
+<script>
+function loadVideos() {
+    const url = document.getElementById("videoURL").value;
+    if (!url) { alert("Please enter a video URL!"); return; }
+
+    const grid = document.getElementById("grid");
+    grid.innerHTML = ""; // clear previous
+
+    for (let i = 0; i < 40; i++) {
+        const iframe = document.createElement("iframe");
+        iframe.src = url;
+        iframe.allow = "autoplay; encrypted-media";
+        grid.appendChild(iframe);
+    }
+}
+</script>
+
+</body>
+</html>
